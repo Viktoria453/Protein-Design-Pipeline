@@ -1,0 +1,13 @@
+name: protein-design-agent
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - biopython
+  - pyyaml
+  - numpy
+  - pathlib
+  - pip
+  - pip:
+      - tqdm  

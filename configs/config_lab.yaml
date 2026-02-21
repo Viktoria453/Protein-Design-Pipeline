@@ -1,0 +1,70 @@
+# Environment Settings
+system:
+  runner_type: "docker"
+  gpu_device: None #looks like "device=MIG-33b3f..." 
+
+# Logging Settings
+logging:
+  level: "DEBUG"
+  file: "pipeline.log"
+  max_bytes: 26214400  # 25MB 
+  backup_count: 5
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+
+# Paths 
+paths: 
+  base_dir: "./"
+  input:
+    input_dir: "./input"
+  output:
+    rf_diffusion: "./output/RFDiffusion"
+    mpnn: "./output/MPNN"
+    alphafold3: "./output/AlphaFold3"
+    af3_json: "./output/AF3_JSON"
+    final_designs: "./output/Finals"
+    cycle_1: "./output/Cycle_1"
+    cycle_2: "./output/Cycle_2"
+    cycle_3: "./output/Cycle_3"
+
+# Model Weights & Databases (Machine Specific)
+models:
+  af3_models: "/home/software/af3_data/models"
+  af3_db: "/home/software/af3_data/public_databases"
+  rf_models: "/home/software/RFDiffusion/RFdiffusion/models"
+  mpnn_home: "/home/software/LigandMPNN/LigandMPNN"
+
+  
+  # Container Images (From Source [2])
+images:
+  af3: "alphafold3:latest"
+  rfdiffusion: "rfdiffusion:latest"
+  mpnn_env: "ligandmpnn_env"
+
+
+# Parameters 
+parameters:
+  rfdiffusion:
+    design_name: "FAP_run1"
+    input_pdb: "FAP_mono_kurz.pdb"
+    target_contigs: "A39-343"
+    binder_length: "60-90"
+    hotspots: "[A181,A185,A193]"
+    partial_diffusion_steps: 20
+    denovo_design_number: 250
+    partial_design_number: 20 # Number of designs to generate per de novo structure during partial diffusion cycles (C1, C2, C3)
+    partial_diffusion_noise_1: 20 # Noise levels for the first cycle of partial diffusion (C1)
+    partial_diffusion_noise_2: 10 # Noise levels for the second cycle of partial diffusion (C2)
+    partial_diffusion_noise_3: 5 # Noise levels for the third cycle of partial diffusion (C3)
+
+  protein_mpnn:
+    temperature: 0.1
+    model_type: "soluble_mpnn"
+    batch_size: 1
+    num_batches: 1
+    file_ending: "_seq"
+    design_chain: "B"
+
+  alphafold3:
+    dialect: "alphafold3"
+    version: 1
