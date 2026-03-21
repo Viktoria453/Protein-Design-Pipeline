@@ -1,6 +1,6 @@
 # Environment Settings
 system:
-  runner_type: "docker"
+  runner_type: "apptainer"
   gpu_device: None #looks like "device=MIG-33b3f..." 
 
 # Logging Settings
@@ -37,8 +37,8 @@ models:
   
   # Container Images (From Source [2])
 images:
-  af3: "alphafold3:latest"
-  rfdiffusion: "rfdiffusion:latest"
+  af3: "/home/software/apptainer_images/af3.sif"
+  rfdiffusion: "/home/software/apptainer_images/rfdiffusion_latest.sif"
   mpnn_env: "ligandmpnn_env"
 
 

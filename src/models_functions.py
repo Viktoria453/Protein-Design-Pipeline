@@ -62,12 +62,15 @@ def run_rfdiffusion_denovo(
     new_files: List[str] = []
     for i in range(num_designs):
         original = os.path.join(rf_output_dir, f"{temp_prefix}_{i}.pdb")
-        if os.path.exists(original):
+        #renaming files should be moved to file watcher , because we want to use asynchrounous 
+        #execution and give the ai message imediately after starting the container
+        if os.path.exists(original): 
             new_name = f"{rf_design_name}_{current_counter}.pdb"
             final_path = os.path.join(rf_output_dir, new_name)
             os.rename(original, final_path)
             new_files.append(final_path)
             current_counter += 1
+        # move to file watcher 
 
     logger.info("Generated %s new de novo backbones.", len(new_files))
     return new_files, current_counter
